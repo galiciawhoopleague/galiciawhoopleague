@@ -1,6 +1,6 @@
 // =============================================
 // GALICIA WHOOP LEAGUE
-// CUENTA ATRÁS - MARIN GAMING 2026
+// CUENTA ATRÁS DEL PRÓXIMO EVENTO
 // =============================================
 
 
@@ -26,9 +26,9 @@ if (
     secondsElement
 ) {
 
-    // Fecha de inicio del evento
+    // Fecha del calendario a medianoche (hora de Galicia)
     const raceDate = new Date(
-        "2026-12-05T10:00:00+01:00"
+        "2027-01-30T00:00:00+01:00"
     ).getTime();
 
 
