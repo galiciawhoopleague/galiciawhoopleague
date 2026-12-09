@@ -108,230 +108,331 @@
     ========================================== -->
 
     <style>
-
-        /* BLOQUES QUE SEPARAN EVENTOS Y LIGA */
-
-        .calendar-block {
-            margin-top: 70px;
+        .calendar-page {
+            --calendar-paper: #f3f2ec;
+            --calendar-ink: #202827;
+            --calendar-muted: #525c5a;
+            --calendar-rule: #cacec6;
+            --calendar-race: #105b72;
+            --calendar-special: #9c492a;
+            min-height: 100vh;
+            padding: 138px 28px 84px;
+            color: var(--calendar-ink);
+            background: var(--calendar-paper);
         }
 
-        .calendar-block-header {
-            text-align: center;
-            margin-bottom: 35px;
+        .calendar-wrap {
+            width: min(100%, 980px);
+            margin: auto;
         }
 
-        .calendar-block-label {
-            display: block;
-            color: #00aeef;
-            font-size: 12px;
+        .calendar-page [hidden] {
+            display: none;
+        }
+
+        .calendar-season {
+            color: var(--calendar-muted);
+            font-size: .82rem;
             font-weight: 700;
-            letter-spacing: 4px;
-            margin-bottom: 10px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
         }
 
-        .calendar-block-header h3 {
-            margin: 0;
-            color: #ffffff;
-            font-size: 30px;
-            font-weight: 800;
-            letter-spacing: 1px;
-        }
-
-        .calendar-block-header p {
-            max-width: 720px;
-            margin: 15px auto 0;
-            color: #aab8c2;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-
-        /* AVISO: NO PUNTÚAN */
-
-        .events-notice {
-            max-width: 845px;
-            margin: 0 auto 30px;
-            padding: 13px 20px;
-
-            border: 1px solid rgba(0, 174, 239, 0.30);
-            border-radius: 8px;
-
-            background: rgba(0, 174, 239, 0.05);
-
-            color: #8ea5b2;
-            text-align: center;
-            font-size: 13px;
-        }
-
-        .events-notice strong {
-            color: #00aeef;
-        }
-
-
-        /* TARJETAS DE EVENTOS */
-
-        .special-event-card {
-            max-width: 845px;
-            margin: 0 auto 22px;
-
-            display: grid;
-            grid-template-columns: 95px 1fr auto;
-            align-items: center;
-            gap: 20px;
-
-            padding: 28px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    rgba(0, 174, 239, 0.09),
-                    rgba(7, 29, 40, 0.96)
-                );
-
-            border: 1px solid rgba(0, 174, 239, 0.40);
-            border-radius: 10px;
-
-            transition:
-                transform 0.25s ease,
-                border-color 0.25s ease,
-                box-shadow 0.25s ease;
-        }
-
-        .special-event-card:hover {
-            transform: translateY(-3px);
-            border-color: #00aeef;
-            box-shadow: 0 10px 30px rgba(0, 174, 239, 0.08);
-        }
-
-
-        /* FECHA GRANDE */
-
-        .event-date {
-            text-align: center;
+        .calendar-title h1 {
+            margin-top: 8px;
+            font-size: clamp(2.75rem, 7vw, 5.125rem);
+            letter-spacing: -.065em;
             line-height: 1;
         }
 
-        .event-day {
-            display: block;
-            color: #00aeef;
-            font-size: 38px;
-            font-weight: 900;
+        .calendar-overview {
+            display: grid;
+            grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+            gap: clamp(22px, 5vw, 50px);
+            align-items: start;
+            margin-top: 34px;
+            padding: 23px 0 28px;
+            border-top: 1px solid var(--calendar-rule);
+            border-bottom: 1px solid var(--calendar-rule);
         }
 
-        .event-month {
-            display: block;
-            margin-top: 7px;
+        .calendar-month-header,
+        .calendar-agenda-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 14px;
+            min-height: 44px;
+            margin-bottom: 11px;
+        }
 
-            color: #ffffff;
-            font-size: 11px;
+        .calendar-page h2 {
+            font-size: clamp(1.35rem, 3vw, 1.85rem);
+            letter-spacing: -.04em;
+            line-height: 1.15;
+        }
+
+        .calendar-month-header h2::first-letter,
+        .calendar-agenda-heading h2::first-letter {
+            text-transform: uppercase;
+        }
+
+        .calendar-arrows {
+            display: flex;
+            flex: none;
+            gap: 4px;
+        }
+
+        .calendar-page button {
+            border: 0;
+            color: inherit;
+            background: transparent;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .calendar-arrows button {
+            width: 44px;
+            min-height: 44px;
+            font-size: 1.65rem;
+            line-height: 1;
+        }
+
+        .calendar-arrows button:disabled {
+            color: #777e79;
+            opacity: .58;
+            cursor: default;
+        }
+
+        .calendar-page button:enabled:hover {
+            background: #e6e8df;
+        }
+
+        .calendar-page :is(a, button):focus-visible {
+            outline: 2px solid var(--calendar-race);
+            outline-offset: -2px;
+        }
+
+        .calendar-grid {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .calendar-grid th {
+            padding: 9px 0;
+            color: var(--calendar-muted);
+            background: #e6e8df;
+            font-size: .76rem;
+        }
+
+        .calendar-grid td {
+            height: 55px;
+            padding: 0;
+            border-bottom: 1px solid var(--calendar-rule);
+            color: var(--calendar-muted);
+            font-size: .9rem;
+        }
+
+        .calendar-grid :is(button, .calendar-day-number) {
+            position: relative;
+            display: grid;
+            width: 100%;
+            min-height: 53px;
+            place-items: center;
+        }
+
+        .calendar-grid button {
+            color: var(--calendar-ink);
             font-weight: 700;
-            letter-spacing: 2px;
         }
 
-
-        /* RANGO DE DÍAS EN EVENTOS DE VARIAS JORNADAS */
-
-        .event-day-range {
-            font-size: 29px;
-            white-space: nowrap;
+        .calendar-grid button[aria-pressed="true"] {
+            background: #e0e6df;
+            box-shadow: inset 0 -2px var(--calendar-race);
         }
 
-
-        /* INFORMACIÓN */
-
-        .event-info {
-            min-width: 0;
-        }
-
-        .event-status {
-            display: block;
-            margin-bottom: 6px;
-
-            color: #00aeef;
-            font-size: 9px;
-            font-weight: 800;
-            letter-spacing: 2.5px;
-        }
-
-        .event-info h4 {
-            margin: 0 0 7px;
-
-            color: #ffffff;
-            font-size: 17px;
-            font-weight: 800;
-        }
-
-        .event-info p {
-            margin: 0;
-
-            color: #8fa6b3;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-
-        /* UBICACIÓN */
-
-        .event-location {
-            color: #00aeef;
-            font-size: 13px;
+        .calendar-grid [aria-current="date"] {
+            color: var(--calendar-race);
             font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: .22em;
+        }
+
+        .calendar-day-marks {
+            position: absolute;
+            bottom: 8px;
+            display: flex;
+            gap: 4px;
+        }
+
+        .calendar-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--calendar-race);
+        }
+
+        .calendar-dot--special {
+            background: var(--calendar-special);
+        }
+
+        .calendar-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+            margin-top: 15px;
+            list-style: none;
+            color: var(--calendar-muted);
+            font-size: .8rem;
+        }
+
+        .calendar-legend li {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .calendar-agenda-list {
+            list-style: none;
+        }
+
+        .calendar-agenda-list a {
+            display: grid;
+            gap: 5px;
+            padding: 13px 0;
+            border-top: 1px solid var(--calendar-rule);
+            color: var(--calendar-ink);
+            text-decoration: none;
+        }
+
+        .calendar-agenda-list a:hover strong {
+            color: var(--calendar-race);
+            text-decoration: underline;
+        }
+
+        .calendar-agenda-list small,
+        .calendar-empty {
+            color: var(--calendar-muted);
+            font-size: .85rem;
+            line-height: 1.35;
+        }
+
+        .calendar-agenda-list .calendar-dot {
+            margin-inline-end: 6px;
+            vertical-align: 1px;
+        }
+
+        .calendar-agenda-heading button {
+            min-height: 44px;
+            flex: none;
+            padding: 0 5px;
+            color: var(--calendar-race);
+            font-size: .78rem;
+            text-decoration: underline;
+            text-underline-offset: .2em;
+        }
+
+        .calendar-group {
+            margin-top: 40px;
+        }
+
+        .calendar-group h2 {
+            margin-bottom: 14px;
+        }
+
+        .calendar-group-note {
+            margin-bottom: 16px;
+        }
+
+        .calendar-entry {
+            display: grid;
+            grid-template-columns: minmax(0, .8fr) minmax(0, 1.65fr) minmax(0, 1fr);
+            gap: 4px 20px;
+            align-items: baseline;
+            padding: 16px 0;
+            border-top: 1px solid var(--calendar-rule);
+            scroll-margin-top: 112px;
+        }
+
+        .calendar-entry:target {
+            border-top-color: var(--calendar-race);
+            background: #e8ebe3;
+        }
+
+        .calendar-entry h3 {
+            font-size: 1.03rem;
+            line-height: 1.35;
+        }
+
+        .calendar-entry p,
+        .calendar-group-note,
+        .calendar-undated {
+            color: var(--calendar-muted);
+            font-size: .88rem;
+            line-height: 1.5;
+        }
+
+        .calendar-entry-info p {
+            margin-top: 3px;
+        }
+
+        .calendar-entry-info a {
+            display: inline-block;
+            margin-top: 5px;
+            color: var(--calendar-race);
+            font-size: .84rem;
+            text-underline-offset: .2em;
+        }
+
+        .calendar-place {
             text-align: right;
-            white-space: nowrap;
         }
 
-
-        /* SEPARADOR ANTES DE LA LIGA */
-
-        .league-divider {
-            max-width: 845px;
-            height: 1px;
-            margin: 70px auto 0;
-
-            background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(0, 174, 239, 0.45),
-                transparent
-            );
+        .calendar-undated {
+            padding-top: 15px;
+            border-top: 1px solid var(--calendar-rule);
         }
 
-
-        /* MÓVIL */
-
-        @media (max-width: 700px) {
-
-            .calendar-block {
-                margin-top: 50px;
+        @media (max-width: 950px) {
+            .calendar-page {
+                padding: 38px 20px 60px;
             }
 
-            .calendar-block-header h3 {
-                font-size: 25px;
+            .calendar-entry {
+                scroll-margin-top: 18px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .calendar-overview {
+                grid-template-columns: minmax(0, 1fr);
+                margin-top: 24px;
             }
 
-            .calendar-block-label {
-                font-size: 10px;
-                letter-spacing: 3px;
+            .calendar-grid td {
+                height: 46px;
             }
 
-            .special-event-card {
-                grid-template-columns: 70px 1fr;
-                gap: 15px;
-                padding: 22px 18px;
+            .calendar-grid :is(button, .calendar-day-number) {
+                min-height: 44px;
             }
 
-            .event-day {
-                font-size: 32px;
+            .calendar-day-marks {
+                bottom: 5px;
             }
 
-            .event-location {
-                grid-column: 2;
+            .calendar-entry {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .calendar-place {
                 text-align: left;
-                margin-top: 5px;
             }
-
         }
-
     </style>
 
 </head>
@@ -426,480 +527,115 @@
 
 
 
-    <main>
+    <main class="calendar-page">
+        <div class="calendar-wrap">
+            <header class="calendar-title">
+                <p class="calendar-season">Temporada 2026/27</p>
+                <h1>Calendario</h1>
+            </header>
 
-        <section class="section page-section">
-
-
-            <!-- =====================================
-                 CABECERA GENERAL
-            ====================================== -->
-
-            <p class="section-subtitle">
-                SEGUNDA EDICIÓN · 2026/2027
-            </p>
-
-            <h2>
-                CALENDARIO
-            </h2>
-
-            <p class="section-text">
-                Carreras oficiales, eventos especiales y actividades de
-                Galicia Whoop League por toda Galicia.
-            </p>
-
-
-
-            <!-- =====================================
-                 EVENTOS GWL
-            ====================================== -->
-
-            <div class="calendar-block">
-
-                <div class="calendar-block-header">
-
-                    <span class="calendar-block-label">
-                        MÁS ALLÁ DE LA COMPETICIÓN
-                    </span>
-
-                    <h3>
-                        EVENTOS GWL
-                    </h3>
-
-                    <p>
-                        Galicia Whoop League también estará presente en eventos
-                        tecnológicos, gaming y actividades especiales durante
-                        la temporada.
-                    </p>
-
+            <section class="calendar-overview" id="vista-mensual" aria-label="Calendario mensual" hidden>
+                <div class="calendar-month">
+                    <div class="calendar-month-header">
+                        <h2 id="mes-calendario" aria-live="polite"></h2>
+                        <div class="calendar-arrows">
+                            <button type="button" id="mes-anterior" aria-label="Mes anterior">‹</button>
+                            <button type="button" id="mes-siguiente" aria-label="Mes siguiente">›</button>
+                        </div>
+                    </div>
+                    <table class="calendar-grid" aria-labelledby="mes-calendario">
+                        <thead>
+                            <tr>
+                                <th scope="col" aria-label="Lunes">Lun</th>
+                                <th scope="col" aria-label="Martes">Mar</th>
+                                <th scope="col" aria-label="Miércoles">Mié</th>
+                                <th scope="col" aria-label="Jueves">Jue</th>
+                                <th scope="col" aria-label="Viernes">Vie</th>
+                                <th scope="col" aria-label="Sábado">Sáb</th>
+                                <th scope="col" aria-label="Domingo">Dom</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <ul class="calendar-legend">
+                        <li><span class="calendar-dot calendar-dot--race" aria-hidden="true"></span>Carrera oficial</li>
+                        <li><span class="calendar-dot calendar-dot--special" aria-hidden="true"></span>Evento especial</li>
+                    </ul>
                 </div>
 
-
-                <div class="events-notice">
-
-                    <strong>EVENTOS ESPECIALES</strong> ·
-                    Estas actividades no forman parte de las 6 carreras
-                    oficiales ni puntúan para la clasificación de la liga.
-
+                <div class="calendar-agenda">
+                    <div class="calendar-agenda-heading">
+                        <h2 id="titulo-agenda" aria-live="polite">Eventos del mes</h2>
+                        <button type="button" id="agenda-mes-completo" aria-controls="agenda-eventos" hidden>Ver todo el mes</button>
+                    </div>
+                    <ul class="calendar-agenda-list" id="agenda-eventos" aria-labelledby="titulo-agenda"></ul>
+                    <p class="calendar-empty" id="agenda-vacia" hidden>No hay eventos programados este mes.</p>
                 </div>
+            </section>
 
-
-
-                <!-- =====================================
-                     XGN INTERMAX
-                ====================================== -->
-
-                <div class="special-event-card">
-
-                    <div class="event-date">
-
-                        <span class="event-day">
-                            10
-                        </span>
-
-                        <span class="event-month">
-                            OCT
-                        </span>
-
+            <section class="calendar-group" aria-labelledby="titulo-carreras">
+                <h2 id="titulo-carreras">Carreras oficiales</h2>
+                <article class="calendar-entry" id="marin-gaming" data-calendar-kind="race">
+                    <p class="calendar-date"><time datetime="2026-12-05">5</time>–<time datetime="2026-12-06">6 de diciembre de 2026</time></p>
+                    <div class="calendar-entry-info">
+                        <h3>Marín Gaming 2026</h3>
+                        <p>Carrera 01 · Disputada</p>
+                        <a href="clasificacion.html#clasificaciones-carreras">Ver clasificación de Marín</a>
                     </div>
+                    <p class="calendar-place">Marín</p>
+                </article>
 
-
-                    <div class="event-info">
-
-                        <span class="event-status">
-                            ● EVENTO GWL
-                        </span>
-
-                        <h4>
-                            XGN INTERMAX 2026
-                        </h4>
-
-                        <p>
-                            FPV Racing · Drone Soccer · Simuladores · Experiencia FPV
-                        </p>
-
+                <article class="calendar-entry" id="a-laxe" data-calendar-kind="race">
+                    <p class="calendar-date"><time datetime="2027-01-30">30 de enero de 2027</time></p>
+                    <div class="calendar-entry-info">
+                        <h3>Centro de ocio A Laxe</h3>
+                        <p>Carrera 02 · Confirmada</p>
                     </div>
+                    <p class="calendar-place">Vigo</p>
+                </article>
+                <p class="calendar-undated">Carreras 03, 04, 05 y 06 · Fechas y sedes por anunciar</p>
+            </section>
 
-
-                    <div class="event-location">
-                        📍 SILLEDA
-                    </div>
-
-                </div>
-
-
-
-                <!-- =====================================
-                     LUAGAMING
-                ====================================== -->
-
-                <div class="special-event-card">
-
-                    <div class="event-date">
-
-                        <span class="event-day">
-                            17
-                        </span>
-
-                        <span class="event-month">
-                            OCT
-                        </span>
-
-                    </div>
-
-
-                    <div class="event-info">
-
-                        <span class="event-status">
-                            ● EVENTO GWL
-                        </span>
-
-                        <h4>
-                            PUNTO DE GARDADO
-                        </h4>
-
-                        <p>
-                            FPV · Drone Soccer · Gaming · Actividades abiertas al público
-                        </p>
-
-                    </div>
-
-
-                    <div class="event-location">
-                        📍 CIDADE DA CULTURA · SANTIAGO
-                    </div>
-
-                </div>
-
-
-                <!-- =====================================
-                     XUNTA · CIDADE DA CULTURA
-                ====================================== -->
-
-                <div class="special-event-card">
-
-                    <div class="event-date">
-                        <span class="event-day">12</span>
-                        <span class="event-month">NOV</span>
-                    </div>
-
-                    <div class="event-info">
-                        <span class="event-status">● EVENTO GWL</span>
-                        <h4>XUNTA</h4>
+            <section class="calendar-group" aria-labelledby="titulo-eventos">
+                <h2 id="titulo-eventos">Eventos especiales</h2>
+                <p class="calendar-group-note">Estas actividades no puntúan en la clasificación de la liga.</p>
+                <article class="calendar-entry" id="xgn-intermax" data-calendar-kind="special">
+                    <p class="calendar-date"><time datetime="2026-10-10">10 de octubre de 2026</time></p>
+                    <div class="calendar-entry-info">
+                        <h3>XGN Intermax 2026</h3>
                         <p>FPV Racing · Drone Soccer · Simuladores · Experiencia FPV</p>
                     </div>
+                    <p class="calendar-place">Silleda</p>
+                </article>
 
-                    <div class="event-location">
-                        📍 CIDADE DA CULTURA · SANTIAGO
+                <article class="calendar-entry" id="punto-de-gardado" data-calendar-kind="special">
+                    <p class="calendar-date"><time datetime="2026-10-17">17 de octubre de 2026</time></p>
+                    <div class="calendar-entry-info">
+                        <h3>Punto de Gardado</h3>
+                        <p>FPV · Drone Soccer · Gaming · Actividades abiertas al público</p>
                     </div>
+                    <p class="calendar-place">Cidade da Cultura, Santiago</p>
+                </article>
 
-                </div>
-
-
-                <!-- =====================================
-                     EXPOTAKU · EXPOCORUÑA
-                ====================================== -->
-
-                <div class="special-event-card">
-
-                    <div class="event-date">
-                        <span class="event-day event-day-range">21–22</span>
-                        <span class="event-month">NOV</span>
+                <article class="calendar-entry" id="xuventude-na-onda" data-calendar-kind="special">
+                    <p class="calendar-date"><time datetime="2026-11-12">12 de noviembre de 2026</time></p>
+                    <div class="calendar-entry-info">
+                        <h3>Xuventude na Onda</h3>
+                        <p>FPV Racing · Drone Soccer · Simuladores · Experiencia FPV</p>
                     </div>
+                    <p class="calendar-place">Cidade da Cultura, Santiago</p>
+                </article>
 
-                    <div class="event-info">
-                        <span class="event-status">● EVENTO GWL</span>
-                        <h4>EXPOTAKU</h4>
+                <article class="calendar-entry" id="expotaku" data-calendar-kind="special">
+                    <p class="calendar-date"><time datetime="2026-11-21">21</time>–<time datetime="2026-11-22">22 de noviembre de 2026</time></p>
+                    <div class="calendar-entry-info">
+                        <h3>Expotaku</h3>
                         <p>Drone Soccer · FPV Racing</p>
                     </div>
-
-                    <div class="event-location">
-                        📍 EXPOCORUÑA · A CORUÑA
-                    </div>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- =====================================
-                 SEPARADOR
-            ====================================== -->
-
-            <div class="league-divider"></div>
-
-
-
-            <!-- =====================================
-                 CARRERAS OFICIALES
-            ====================================== -->
-
-            <div class="calendar-block">
-
-                <div class="calendar-block-header">
-
-                    <span class="calendar-block-label">
-                        SEGUNDA EDICIÓN · 6 CARRERAS
-                    </span>
-
-                    <h3>
-                        CARRERAS OFICIALES
-                    </h3>
-
-                    <p>
-                        Seis carreras. Seis circuitos. Una temporada para decidir
-                        quién se convierte en campeón de la segunda edición de
-                        Galicia Whoop League.
-                    </p>
-
-                </div>
-
-
-
-                <!-- =====================================
-                     CARRERA 01
-                ====================================== -->
-
-                <div class="race-card race-confirmed">
-
-                    <div>
-
-                        <span class="race-number">
-                            01
-                        </span>
-
-                    </div>
-
-
-                    <div class="race-info">
-
-                        <span class="race-status confirmed">
-                            ● CONFIRMADA
-                        </span>
-
-                        <h3>
-                            MARIN GAMING 2026
-                        </h3>
-
-                        <p>
-                            5 y 6 de diciembre de 2026
-                        </p>
-
-                    </div>
-
-
-                    <div class="race-location">
-                        📍 MARÍN
-                    </div>
-
-                </div>
-
-
-
-                <!-- =====================================
-                     CARRERA 02
-                ====================================== -->
-
-                <div class="race-card race-confirmed">
-
-                    <div>
-
-                        <span class="race-number">
-                            02
-                        </span>
-
-                    </div>
-
-
-                    <div class="race-info">
-
-                        <span class="race-status confirmed">
-                            ● CONFIRMADA
-                        </span>
-
-                        <h3>
-                            Centro de ocio A LAXE
-                        </h3>
-
-                        <p>
-                            30 de enero de 2027
-                        </p>
-
-                    </div>
-
-
-                    <div class="race-location">
-                        📍 VIGO
-                    </div>
-
-                </div>
-
-
-
-                <!-- =====================================
-                     CARRERA 03
-                ====================================== -->
-
-                <div class="race-card race-coming">
-
-                    <div>
-
-                        <span class="race-number">
-                            03
-                        </span>
-
-                    </div>
-
-
-                    <div class="race-info">
-
-                        <span class="race-status">
-                            PRÓXIMAMENTE
-                        </span>
-
-                        <h3>
-                            CARRERA 03
-                        </h3>
-
-                        <p>
-                            Fecha por anunciar
-                        </p>
-
-                    </div>
-
-
-                    <div class="race-location">
-                        📍 POR ANUNCIAR
-                    </div>
-
-                </div>
-
-
-
-                <!-- =====================================
-                     CARRERA 04
-                ====================================== -->
-
-                <div class="race-card race-coming">
-
-                    <div>
-
-                        <span class="race-number">
-                            04
-                        </span>
-
-                    </div>
-
-
-                    <div class="race-info">
-
-                        <span class="race-status">
-                            PRÓXIMAMENTE
-                        </span>
-
-                        <h3>
-                            CARRERA 04
-                        </h3>
-
-                        <p>
-                            Fecha por anunciar
-                        </p>
-
-                    </div>
-
-
-                    <div class="race-location">
-                        📍 POR ANUNCIAR
-                    </div>
-
-                </div>
-
-
-
-                <!-- =====================================
-                     CARRERA 05
-                ====================================== -->
-
-                <div class="race-card race-coming">
-
-                    <div>
-
-                        <span class="race-number">
-                            05
-                        </span>
-
-                    </div>
-
-
-                    <div class="race-info">
-
-                        <span class="race-status">
-                            PRÓXIMAMENTE
-                        </span>
-
-                        <h3>
-                            CARRERA 05
-                        </h3>
-
-                        <p>
-                            Fecha por anunciar
-                        </p>
-
-                    </div>
-
-
-                    <div class="race-location">
-                        📍 POR ANUNCIAR
-                    </div>
-
-                </div>
-
-
-
-                <!-- =====================================
-                     CARRERA 06
-                ====================================== -->
-
-                <div class="race-card race-coming">
-
-                    <div>
-
-                        <span class="race-number">
-                            06
-                        </span>
-
-                    </div>
-
-
-                    <div class="race-info">
-
-                        <span class="race-status">
-                            PRÓXIMAMENTE
-                        </span>
-
-                        <h3>
-                            CARRERA 06
-                        </h3>
-
-                        <p>
-                            Fecha por anunciar
-                        </p>
-
-                    </div>
-
-
-                    <div class="race-location">
-                        📍 POR ANUNCIAR
-                    </div>
-
-                </div>
-
-            </div>
-
-
-        </section>
-
+                    <p class="calendar-place">Expocoruña, A Coruña</p>
+                </article>
+            </section>
+        </div>
     </main>
 
 
@@ -908,6 +644,7 @@
          JAVASCRIPT
     ========================================== -->
 
+    <script src="js/calendario.js" defer></script>
     <script src="js/script.js"></script>
 
 
