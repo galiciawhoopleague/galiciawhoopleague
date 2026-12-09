@@ -12,11 +12,11 @@
          SEO PRINCIPAL
     ========================================== -->
 
-    <title>Clasificación General FPV | Galicia Whoop League</title>
+    <title>Clasificación FPV | Galicia Whoop League</title>
 
     <meta
         name="description"
-        content="Consulta la clasificación general de Galicia Whoop League, la liga de carreras FPV TinyWhoop en Galicia. Pilotos, posiciones y puntos de la temporada."
+        content="Consulta la clasificación general y los resultados de cada carrera de la Galicia Whoop League 2026/27."
     >
 
     <meta
@@ -36,7 +36,7 @@
 
     <meta
         property="og:title"
-        content="Clasificación General FPV | Galicia Whoop League"
+        content="Clasificación FPV | Galicia Whoop League"
     >
 
     <meta
@@ -81,7 +81,7 @@
 
     <meta
         name="twitter:title"
-        content="Clasificación General FPV | Galicia Whoop League"
+        content="Clasificación FPV | Galicia Whoop League"
     >
 
     <meta
@@ -102,33 +102,189 @@
     <link rel="stylesheet" href="style.css">
 
 
-    <!-- Estilos exclusivos de las clasificaciones individuales -->
     <style>
-      .event-rankings {padding: 85px 22px 105px; background: linear-gradient(180deg,#07131c 0%,#101521 45%,#0b1420 100%); color:#f7f9ff;}
-      .event-rankings-inner {max-width:1100px;margin:auto;}
-      .event-rankings-eyebrow {font-size:12px;letter-spacing:3px;font-weight:800;color:#ffad64;margin:0 0 12px;}
-      .event-rankings h2 {font-size:clamp(28px,5vw,46px);line-height:1.1;margin:0 0 14px;font-weight:900;}
-      .event-rankings-intro {max-width:730px;color:#aebdce;line-height:1.7;margin:0 0 38px;}
-      .event-ranking-card {--race-accent:#ff9a43;--race-glow:rgba(255,154,67,.13);background:linear-gradient(125deg,var(--race-glow),transparent 50%),#111d2b;border:1px solid #2b3a4b;border-top:4px solid var(--race-accent);border-radius:17px;margin:0 0 35px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.16);}
-      .event-ranking-card.race-violet {--race-accent:#b29aff;--race-glow:rgba(178,154,255,.13);}
-      .event-ranking-header {display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:30px 32px 25px;}
-      .event-ranking-kicker {font-size:12px;letter-spacing:2px;font-weight:900;color:var(--race-accent);}
-      .event-ranking-header h3 {font-size:clamp(23px,4vw,32px);margin:9px 0;font-weight:900;color:white;}
-      .event-ranking-place {color:#b3c1d0;font-size:13px;margin:0;}
-      .event-ranking-pill {color:var(--race-accent);border:1px solid var(--race-accent);border-radius:99px;padding:9px 13px;font-size:11px;font-weight:800;letter-spacing:1px;white-space:nowrap;}
-      .event-ranking-note {margin:0 32px 22px;color:#b8c4d0;font-size:13px;line-height:1.6;}
-      .event-ranking-scroll {overflow-x:auto;}
-      .event-ranking-table {width:100%;border-collapse:collapse;text-align:left;min-width:430px;}
-      .event-ranking-table th {font-size:11px;letter-spacing:1.4px;color:#8fa1b6;background:#0a1420;padding:15px 28px;}
-      .event-ranking-table td {padding:14px 28px;border-bottom:1px solid rgba(165,189,215,.10);font-size:14px;color:#e7edf5;}
-      .event-ranking-table tbody tr:nth-child(even){background:rgba(255,255,255,.025);}
-      .event-ranking-table tbody tr:hover {background:var(--race-glow);}
-      .event-ranking-table tbody tr:last-child td{border-bottom:0;}
-      .event-ranking-table td:first-child {font-weight:900;color:var(--race-accent);width:85px;}
-      .event-ranking-table td:last-child,.event-ranking-table th:last-child {text-align:right;}
-      .event-ranking-table td:last-child {font-weight:800;}
-      .event-ranking-table .driver-bib {display:inline-flex;align-items:center;justify-content:center;min-width:33px;height:27px;border-radius:5px;background:#263549;color:#a9c1d8;font-size:11px;font-weight:800;margin-right:12px;}
-      @media(max-width:600px){.event-rankings{padding:55px 14px 75px}.event-ranking-header{padding:24px 18px 18px}.event-ranking-note{margin:0 18px 18px}.event-ranking-table td,.event-ranking-table th{padding:13px 15px}.event-ranking-table .driver-bib{margin-right:7px}}
+        .results-page {
+            --results-ink: #202827;
+            --results-muted: #525c5a;
+            --results-paper: #f3f2ec;
+            --results-rule: #cacec6;
+            --results-accent: #105b72;
+            min-height: 100vh;
+            padding: 138px 28px 84px;
+            color: var(--results-ink);
+            background: var(--results-paper);
+        }
+
+        .results-wrap {
+            width: min(100%, 980px);
+            margin: auto;
+        }
+
+        .results-season {
+            color: var(--results-muted);
+            font-size: .82rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .results-title h1 {
+            margin: 8px 0 0;
+            font-size: clamp(2.75rem, 7vw, 5.125rem);
+            letter-spacing: -.065em;
+            line-height: 1;
+        }
+
+        .results-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            gap: 0 clamp(22px, 5vw, 45px);
+            margin-top: 37px;
+            border-bottom: 1px solid var(--results-rule);
+        }
+
+        .results-switcher a {
+            display: flex;
+            align-items: center;
+            min-height: 45px;
+            padding: 0 2px;
+            margin-bottom: -1px;
+            border-bottom: 3px solid transparent;
+            color: var(--results-muted);
+            font-size: .95rem;
+            font-weight: 700;
+            letter-spacing: normal;
+            text-decoration: none;
+            text-transform: none;
+        }
+
+        .results-switcher a:hover,
+        .results-switcher a[aria-current] {
+            color: var(--results-accent);
+        }
+
+        .results-switcher a[aria-current] {
+            border-color: var(--results-accent);
+        }
+
+        .results-switcher a::after {
+            content: none;
+        }
+
+        .results-switcher a:focus-visible {
+            outline: 2px solid var(--results-accent);
+            outline-offset: 3px;
+        }
+
+        .results-panel {
+            padding-top: 28px;
+            scroll-margin-top: 112px;
+        }
+
+        .results-panel:not([hidden]) + .results-panel:not([hidden]) {
+            margin-top: 35px;
+        }
+
+        .results-panel-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px 16px;
+            margin-bottom: 19px;
+        }
+
+        .results-panel-header h2 {
+            font-size: clamp(1.45rem, 3vw, 2rem);
+            font-weight: 700;
+            letter-spacing: -.04em;
+            line-height: 1.15;
+        }
+
+        .results-panel-header p,
+        .results-note {
+            color: var(--results-muted);
+            font-size: .9rem;
+            line-height: 1.5;
+        }
+
+        .results-note {
+            padding: 19px 0;
+            border-top: 1px solid var(--results-rule);
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .96rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .results-page [hidden] {
+            display: none;
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 12px clamp(8px, 2.4vw, 23px);
+            border-bottom: 1px solid var(--results-rule);
+            text-align: left;
+        }
+
+        .results-table thead {
+            background: #e6e8df;
+            color: var(--results-muted);
+            font-size: .78rem;
+        }
+
+        .results-table tbody th {
+            width: 100%;
+            overflow-wrap: anywhere;
+        }
+
+        .results-table tbody td:nth-child(3) {
+            color: var(--results-muted);
+        }
+
+        .results-table th:nth-child(3),
+        .results-table td:nth-child(3) {
+            text-align: center;
+        }
+
+        .results-table th:last-child,
+        .results-table td:last-child {
+            text-align: right;
+        }
+
+        .results-table td:last-child {
+            font-weight: 700;
+        }
+
+        .results-table tbody tr:first-child td:first-child {
+            color: var(--results-accent);
+            font-weight: 700;
+        }
+
+        @media (max-width: 950px) {
+            .results-page {
+                padding: 38px 20px 60px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .results-page {
+                padding-inline: 16px;
+            }
+
+            .results-switcher {
+                margin-top: 24px;
+            }
+
+            .results-table {
+                font-size: .88rem;
+            }
+        }
     </style>
 
 </head>
@@ -223,772 +379,98 @@
 
 
 
-    <main>
-
-
-        <!-- =========================================
-             CABECERA CLASIFICACIÓN
-        ========================================== -->
-
-        <section class="ranking-section">
-
-            <div class="ranking-background-number">
-                2027
-            </div>
-
-
-            <div class="ranking-container">
-
-
-                <!-- CABECERA -->
-
-                <div class="ranking-heading">
-
-                    <p class="section-eyebrow">
-                        TEMPORADA 2027
-                    </p>
-
-                    <h1>
-                        CLASIFICACIÓN
-                        <span>GENERAL</span>
-                    </h1>
-
-                    <p>
-                        Clasificación oficial de pilotos de la
-                        Galicia Whoop League.
-                    </p>
-
-                </div>
-
-
-
-                <!-- =================================
-                     TOP 3
-                ================================== -->
-
-                <div class="ranking-podium">
-
-
-                    <!-- SEGUNDO -->
-
-                    <div class="podium-card podium-second">
-
-                        <span class="podium-position">
-                            2
-                        </span>
-
-                        <div class="podium-medal">
-                            02
-                        </div>
-
-                        <h3>
-                            Piloto
-                        </h3>
-
-                        <span class="podium-points">
-                            0 PTS
-                        </span>
-
-                    </div>
-
-
-
-                    <!-- PRIMERO -->
-
-                    <div class="podium-card podium-first">
-
-                        <span class="leader-label">
-                            LÍDER
-                        </span>
-
-                        <span class="podium-position">
-                            1
-                        </span>
-
-                        <div class="podium-medal">
-                            01
-                        </div>
-
-                        <h3>
-                            Piloto
-                        </h3>
-
-                        <span class="podium-points">
-                            0 PTS
-                        </span>
-
-                    </div>
-
-
-
-                    <!-- TERCERO -->
-
-                    <div class="podium-card podium-third">
-
-                        <span class="podium-position">
-                            3
-                        </span>
-
-                        <div class="podium-medal">
-                            03
-                        </div>
-
-                        <h3>
-                            Piloto
-                        </h3>
-
-                        <span class="podium-points">
-                            0 PTS
-                        </span>
-
-                    </div>
-
-
-                </div>
-
-
-
-                <!-- =================================
-                     TABLA COMPLETA
-                ================================== -->
-
-                <div class="ranking-table-wrapper">
-
-                    <div class="ranking-table-title">
-
-                        <div>
-
-                            <p class="section-eyebrow">
-                                CAMPEONATO
-                            </p>
-
-                            <h2>
-                                TODOS LOS PILOTOS
-                            </h2>
-
-                        </div>
-
-
-                        <span class="ranking-driver-count">
-                            24 PILOTOS
-                        </span>
-
-                    </div>
-
-
-
-                    <!-- CABECERA -->
-
-                    <div class="ranking-row ranking-header">
-
-                        <div>POS.</div>
-
-                        <div>PILOTO</div>
-
-                        <div>PUNTOS</div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 1 -->
-
-                    <div class="ranking-row top-driver">
-
-                        <div class="position">
-                            01
-                        </div>
-
-                        <div class="driver">
-
-                            <div class="driver-number">
-                                01
-                            </div>
-
-                            <span>
-                                Iron
-                            </span>
-
-                        </div>
-
-                        <div class="points">
-                            0
-                            <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 2 -->
-
-                    <div class="ranking-row top-driver">
-
-                        <div class="position">
-                            02
-                        </div>
-
-                        <div class="driver">
-
-                            <div class="driver-number">
-                                02
-                            </div>
-
-                            <span>
-                                DiegoMar
-                            </span>
-
-                        </div>
-
-                        <div class="points">
-                            0
-                            <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 3 -->
-
-                    <div class="ranking-row top-driver">
-
-                        <div class="position">
-                            03
-                        </div>
-
-                        <div class="driver">
-
-                            <div class="driver-number">
-                                09
-                            </div>
-
-                            <span>
-                                P4nd4FPV
-                            </span>
-
-                        </div>
-
-                        <div class="points">
-                            0
-                            <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 4 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">
-                            04
-                        </div>
-
-                        <div class="driver">
-
-                            <div class="driver-number">
-                                10
-                            </div>
-
-                            <span>
-                                Reiff
-                            </span>
-
-                        </div>
-
-                        <div class="points">
-                            0
-                            <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 5 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">
-                            05
-                        </div>
-
-                        <div class="driver">
-
-                            <div class="driver-number">
-                                05
-                            </div>
-
-                            <span>
-                                Mannus
-                            </span>
-
-                        </div>
-
-                        <div class="points">
-                            0
-                            <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 6 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">06</div>
-
-                        <div class="driver">
-                            <div class="driver-number">06</div>
-                            <span>Velrouss</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 7 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">07</div>
-
-                        <div class="driver">
-                            <div class="driver-number">07</div>
-                            <span>Barbasfpv</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 8 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">08</div>
-
-                        <div class="driver">
-                            <div class="driver-number">11</div>
-                            <span>Arán</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 9 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">09</div>
-
-                        <div class="driver">
-                            <div class="driver-number">12</div>
-                            <span>ULEX</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 10 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">10</div>
-
-                        <div class="driver">
-                            <div class="driver-number">13</div>
-                            <span>Celsorius</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 11 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">11</div>
-
-                        <div class="driver">
-                            <div class="driver-number">14</div>
-                            <span>JTX FPV</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 12 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">12</div>
-
-                        <div class="driver">
-                            <div class="driver-number">8</div>
-                            <span>Johnny FPV</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 13 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">13</div>
-
-                        <div class="driver">
-                            <div class="driver-number">16</div>
-                            <span>Beni44</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 14 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">14</div>
-
-                        <div class="driver">
-                            <div class="driver-number">17</div>
-                            <span>Toxofilms</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 15 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">15</div>
-
-                        <div class="driver">
-                            <div class="driver-number">18</div>
-                            <span>Jandron</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 16 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">16</div>
-
-                        <div class="driver">
-                            <div class="driver-number">19</div>
-                            <span>Barreta</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 17 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">17</div>
-
-                        <div class="driver">
-                            <div class="driver-number">20</div>
-                            <span>negrita.drone</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 18 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">18</div>
-
-                        <div class="driver">
-                            <div class="driver-number">21</div>
-                            <span>Taborda</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 19 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">19</div>
-
-                        <div class="driver">
-                            <div class="driver-number">22</div>
-                            <span>Ranger</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 20 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">20</div>
-
-                        <div class="driver">
-                            <div class="driver-number">15</div>
-                            <span>JaNo</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 21 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">21</div>
-
-                        <div class="driver">
-                            <div class="driver-number">21</div>
-                            <span>NOMBRE21</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 22 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">22</div>
-
-                        <div class="driver">
-                            <div class="driver-number">22</div>
-                            <span>NOMBRE22</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 23 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">23</div>
-
-                        <div class="driver">
-                            <div class="driver-number">23</div>
-                            <span>NOMBRE23</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- PILOTO 24 -->
-
-                    <div class="ranking-row">
-
-                        <div class="position">24</div>
-
-                        <div class="driver">
-                            <div class="driver-number">24</div>
-                            <span>NOMBRE24</span>
-                        </div>
-
-                        <div class="points">
-                            0 <small>PTS</small>
-                        </div>
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-
-    <!-- =========================================
-         CLASIFICACIONES INDIVIDUALES POR CARRERA
-    ========================================== -->
-    <section class="event-rankings" id="clasificaciones-carreras">
-      <div class="event-rankings-inner">
-        <p class="event-rankings-eyebrow">GALICIA WHOOP LEAGUE · 2026/2027</p>
-        <h2>CLASIFICACIONES POR CARRERA</h2>
-        <p class="event-rankings-intro">Consulta la clasificación individual de cada prueba de la liga. Los resultados oficiales se publicarán después de cada carrera.</p>
-      <!-- RACE 01 -->
-      <article class="event-ranking-card">
-        <div class="event-ranking-header">
-          <div><span class="event-ranking-kicker">RACE 01 · TEMPORADA 2026/27</span>
-          <h3>MARÍN GAMING 2026</h3><p class="event-ranking-place">📍 Marín · 5 y 6 de diciembre de 2026</p></div>
-          <span class="event-ranking-pill">RESULTADOS OFICIALES</span>
+    <main class="results-page">
+        <div class="results-wrap">
+            <header class="results-title">
+                <p class="results-season">Temporada 2026/27</p>
+                <h1>Clasificación</h1>
+            </header>
+
+            <nav class="results-switcher" aria-label="Clasificaciones">
+                <a href="#general" aria-current="location">General</a>
+                <a href="#clasificaciones-carreras">Marín</a>
+                <a href="#a-laxe">A Laxe</a>
+            </nav>
+
+            <section class="results-panel" id="general" aria-labelledby="titulo-general" data-results-panel>
+                <header class="results-panel-header">
+                    <h2 id="titulo-general">Clasificación general</h2>
+                    <p id="resumen-general"></p>
+                </header>
+                <table class="results-table" aria-labelledby="titulo-general" id="tabla-general" hidden>
+                <thead>
+                    <tr>
+                        <th scope="col">Pos.</th>
+                        <th scope="col">Piloto</th>
+                        <th scope="col">Dorsal</th>
+                        <th scope="col">Puntos</th>
+                    </tr>
+                </thead>
+                    <tbody></tbody>
+                </table>
+                <noscript><p class="results-note">Activa JavaScript para ver los puntos acumulados en la general.</p></noscript>
+            </section>
+
+            <section class="results-panel" id="clasificaciones-carreras" aria-labelledby="titulo-marin" data-results-panel>
+                <header class="results-panel-header">
+                    <h2 id="titulo-marin">Marín Gaming</h2>
+                    <p>5 y 6 de diciembre de 2026</p>
+                </header>
+                <table class="results-table" aria-labelledby="titulo-marin" data-race-results>
+                <thead>
+                    <tr>
+                        <th scope="col">Pos.</th>
+                        <th scope="col">Piloto</th>
+                        <th scope="col">Dorsal</th>
+                        <th scope="col">Puntos</th>
+                    </tr>
+                </thead>
+                    <tbody>
+                    <tr><td>1</td><th scope="row">Iron</th><td>01</td><td>25</td></tr>
+                    <tr><td>2</td><th scope="row">Velrouss</th><td>06</td><td>22</td></tr>
+                    <tr><td>3</td><th scope="row">JaNo</th><td>15</td><td>20</td></tr>
+                    <tr><td>4</td><th scope="row">Toxofilms</th><td>17</td><td>18</td></tr>
+                    <tr><td>5</td><th scope="row">DiegoMar</th><td>02</td><td>16</td></tr>
+                    <tr><td>6</td><th scope="row">Jandron</th><td>18</td><td>14</td></tr>
+                    <tr><td>7</td><th scope="row">Taborda</th><td>21</td><td>12</td></tr>
+                    <tr><td>8</td><th scope="row">Stekonite</th><td>23</td><td>10</td></tr>
+                    <tr><td>9</td><th scope="row">Beni44</th><td>16</td><td>9</td></tr>
+                    <tr><td>10</td><th scope="row">negrita.drone</th><td>20</td><td>8</td></tr>
+                    <tr><td>11</td><th scope="row">Arán</th><td>11</td><td>7</td></tr>
+                    <tr><td>12</td><th scope="row">Johnny FPV</th><td>08</td><td>6</td></tr>
+                    <tr><td>13</td><th scope="row">Ulex</th><td>12</td><td>5</td></tr>
+                    <tr><td>14</td><th scope="row">Adamastor</th><td>31</td><td>4</td></tr>
+                    <tr><td>15</td><th scope="row">Celsorius</th><td>13</td><td>3</td></tr>
+                    <tr><td>16</td><th scope="row">Ranger</th><td>22</td><td>2</td></tr>
+                    <tr><td>17</td><th scope="row">Mannus</th><td>05</td><td>1</td></tr>
+                    <tr><td>18</td><th scope="row">P4nd4FPV</th><td>09</td><td>1</td></tr>
+                    <tr><td>19</td><th scope="row">JTX FPV</th><td>14</td><td>1</td></tr>
+                    <tr><td>20</td><th scope="row">Barreta</th><td>19</td><td>1</td></tr>
+                    <tr><td>21</td><th scope="row">Reiff</th><td>10</td><td>1</td></tr>
+                    <tr><td>22</td><th scope="row">Barbasfpv</th><td>07</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="results-panel" id="a-laxe" aria-labelledby="titulo-laxe" data-results-panel>
+                <header class="results-panel-header">
+                    <h2 id="titulo-laxe">Centro de ocio A Laxe</h2>
+                    <p>Vigo · <time datetime="2027-01-30">30 de enero de 2027</time></p>
+                </header>
+                <p class="results-note" data-pending>Los resultados se publicarán después de la carrera.</p>
+                <table class="results-table" aria-labelledby="titulo-laxe" data-race-results hidden>
+                <thead>
+                    <tr>
+                        <th scope="col">Pos.</th>
+                        <th scope="col">Piloto</th>
+                        <th scope="col">Dorsal</th>
+                        <th scope="col">Puntos</th>
+                    </tr>
+                </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
         </div>
-        <div class="event-ranking-scroll"><table class="event-ranking-table">
-          <thead><tr><th>POS.</th><th>PILOTO</th><th>PUNTOS</th></tr></thead>
-          <tbody>
-                <tr><td>01</td><td><span class="driver-bib">01</span>Iron</td><td>25 PTS</td></tr>
-                <tr><td>02</td><td><span class="driver-bib">06</span>Velrouss</td><td>22 PTS</td></tr>
-                <tr><td>03</td><td><span class="driver-bib">15</span>JaNo</td><td>20 PTS</td></tr>
-                <tr><td>04</td><td><span class="driver-bib">17</span>Toxofilms</td><td>18 PTS</td></tr>
-                <tr><td>05</td><td><span class="driver-bib">02</span>DiegoMar</td><td>16 PTS</td></tr>
-                <tr><td>06</td><td><span class="driver-bib">18</span>Jandron</td><td>14 PTS</td></tr>
-                <tr><td>07</td><td><span class="driver-bib">21</span>Taborda</td><td>12 PTS</td></tr>
-                <tr><td>08</td><td><span class="driver-bib">23</span>Stekonite</td><td>10 PTS</td></tr>
-                <tr><td>09</td><td><span class="driver-bib">16</span>Beni44</td><td>9 PTS</td></tr>
-                <tr><td>10</td><td><span class="driver-bib">20</span>negrita.drone</td><td>8 PTS</td></tr>
-                <tr><td>11</td><td><span class="driver-bib">11</span>Arán</td><td>7 PTS</td></tr>
-                <tr><td>12</td><td><span class="driver-bib">08</span>Johnny FPV</td><td>6 PTS</td></tr>
-                <tr><td>13</td><td><span class="driver-bib">12</span>Ulex</td><td>5 PTS</td></tr>
-                <tr><td>14</td><td><span class="driver-bib">31</span>Adamastor</td><td>4 PTS</td></tr>
-                <tr><td>15</td><td><span class="driver-bib">13</span>Celsorius</td><td>3 PTS</td></tr>
-                <tr><td>16</td><td><span class="driver-bib">22</span>Ranger</td><td>2 PTS</td></tr>
-                <tr><td>17</td><td><span class="driver-bib">05</span>Mannus</td><td>1 PTS</td></tr>
-                <tr><td>18</td><td><span class="driver-bib">09</span>P4nd4FPV</td><td>1 PTS</td></tr>
-                <tr><td>19</td><td><span class="driver-bib">14</span>JTX FPV</td><td>1 PTS</td></tr>
-                <tr><td>20</td><td><span class="driver-bib">19</span>Barreta</td><td>1 PTS</td></tr>
-                <tr><td>21</td><td><span class="driver-bib">10</span>Reiff</td><td>1 PTS</td></tr>
-                <tr><td>22</td><td><span class="driver-bib">07</span>Barbasfpv</td><td>0 PTS</td></tr>
-          </tbody>
-        </table></div>
-      </article>
-      <!-- RACE 02: orden provisional; actualizar al publicar resultados -->
-      <article class="event-ranking-card race-violet">
-        <div class="event-ranking-header">
-          <div><span class="event-ranking-kicker">RACE 02 · TEMPORADA 2026/27</span>
-          <h3>CENTRO DE OCIO A LAXE</h3><p class="event-ranking-place">📍 Vigo · 30 de enero de 2027</p></div>
-          <span class="event-ranking-pill">PENDIENTE DE RESULTADOS</span>
-        </div>
-        <p class="event-ranking-note">Listado provisional de pilotos en el orden de la clasificación general. Las posiciones y los puntos se actualizarán tras la carrera.</p>
-        <div class="event-ranking-scroll"><table class="event-ranking-table">
-          <thead><tr><th>POS.</th><th>PILOTO</th><th>PUNTOS</th></tr></thead>
-          <tbody>
-                <tr><td>01</td><td><span class="driver-bib">01</span>Iron</td><td>0 PTS</td></tr>
-                <tr><td>02</td><td><span class="driver-bib">02</span>DiegoMar</td><td>0 PTS</td></tr>
-                <tr><td>03</td><td><span class="driver-bib">09</span>P4nd4FPV</td><td>0 PTS</td></tr>
-                <tr><td>04</td><td><span class="driver-bib">10</span>Reiff</td><td>0 PTS</td></tr>
-                <tr><td>05</td><td><span class="driver-bib">05</span>Mannus</td><td>0 PTS</td></tr>
-                <tr><td>06</td><td><span class="driver-bib">06</span>Velrouss</td><td>0 PTS</td></tr>
-                <tr><td>07</td><td><span class="driver-bib">07</span>Barbasfpv</td><td>0 PTS</td></tr>
-                <tr><td>08</td><td><span class="driver-bib">11</span>Arán</td><td>0 PTS</td></tr>
-                <tr><td>09</td><td><span class="driver-bib">12</span>ULEX</td><td>0 PTS</td></tr>
-                <tr><td>10</td><td><span class="driver-bib">13</span>Celsorius</td><td>0 PTS</td></tr>
-                <tr><td>11</td><td><span class="driver-bib">14</span>JTX FPV</td><td>0 PTS</td></tr>
-                <tr><td>12</td><td><span class="driver-bib">08</span>Johnny FPV</td><td>0 PTS</td></tr>
-                <tr><td>13</td><td><span class="driver-bib">16</span>Beni44</td><td>0 PTS</td></tr>
-                <tr><td>14</td><td><span class="driver-bib">17</span>Toxofilms</td><td>0 PTS</td></tr>
-                <tr><td>15</td><td><span class="driver-bib">18</span>Jandron</td><td>0 PTS</td></tr>
-                <tr><td>16</td><td><span class="driver-bib">19</span>Barreta</td><td>0 PTS</td></tr>
-                <tr><td>17</td><td><span class="driver-bib">20</span>negrita.drone</td><td>0 PTS</td></tr>
-                <tr><td>18</td><td><span class="driver-bib">21</span>Taborda</td><td>0 PTS</td></tr>
-                <tr><td>19</td><td><span class="driver-bib">22</span>Ranger</td><td>0 PTS</td></tr>
-                <tr><td>20</td><td><span class="driver-bib">15</span>JaNo</td><td>0 PTS</td></tr>
-                <tr><td>21</td><td><span class="driver-bib">21</span>NOMBRE21</td><td>0 PTS</td></tr>
-                <tr><td>22</td><td><span class="driver-bib">22</span>NOMBRE22</td><td>0 PTS</td></tr>
-                <tr><td>23</td><td><span class="driver-bib">23</span>NOMBRE23</td><td>0 PTS</td></tr>
-                <tr><td>24</td><td><span class="driver-bib">24</span>NOMBRE24</td><td>0 PTS</td></tr>
-          </tbody>
-        </table></div>
-      </article>
-      </div>
-    </section>
-
     </main>
 
 
@@ -997,6 +479,7 @@
          JAVASCRIPT
     ========================================== -->
 
+    <script src="js/clasificacion.js" defer></script>
     <script src="js/script.js"></script>
 
 
