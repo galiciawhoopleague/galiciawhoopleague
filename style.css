@@ -11638,3 +11638,123 @@ html {
     }
 
 }
+
+
+/* VÍDEO VERTICAL DE PORTADA */
+.hero.hero-feature {
+    display: block;
+    min-height: auto;
+    padding: clamp(118px, 10vw, 150px) clamp(24px, 6vw, 100px) 105px;
+    background:
+        radial-gradient(ellipse at 76% 34%, rgba(35, 155, 214, .18), transparent 49%),
+        linear-gradient(145deg, #02080c, #081923 64%, #02080c);
+}
+
+.hero-feature .hero-primary,
+.hero-feature .hero-race-info {
+    position: relative;
+    z-index: 5;
+    max-width: 1440px;
+    margin-inline: auto;
+    display: grid;
+    gap: clamp(26px, 5vw, 80px);
+}
+
+.hero-feature .hero-primary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    align-items: center;
+}
+
+.hero-feature .hero-race-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    margin-top: clamp(38px, 6vw, 82px);
+}
+
+.hero-feature .hero-registration,
+.hero-feature .countdown-wrapper {
+    margin-top: 0;
+}
+
+.hero-feature .hero-buttons {
+    flex-wrap: wrap;
+}
+
+.hero-film {
+    position: relative;
+    justify-self: center;
+    width: clamp(300px, calc((100svh - 155px) * .5625), 420px);
+    max-width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(86, 199, 255, .45);
+    border-radius: 20px;
+    background: #02080c;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55), 0 0 48px rgba(45, 174, 233, .14);
+}
+
+.hero-film video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+}
+
+.hero-film-sound {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, .36);
+    border-radius: 99px;
+    background: rgba(3, 14, 21, .92);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.hero-film-sound:hover,
+.hero-film-sound:focus-visible {
+    border-color: #6bd2ff;
+    background: #123749;
+}
+
+@media (max-width: 950px) {
+    .hero.hero-feature {
+        padding-top: 37px;
+    }
+
+    .hero-feature .hero-primary,
+    .hero-feature .hero-race-info {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .hero-feature h1 {
+        font-size: clamp(46px, 11vw, 75px);
+    }
+
+    .hero-feature .hero-description {
+        margin-top: 18px;
+    }
+
+    .hero-feature .hero-buttons {
+        flex-direction: row;
+        max-width: 460px;
+        margin-top: 24px;
+    }
+
+    .hero-feature .hero-buttons .btn {
+        flex: 1 1 125px;
+        width: auto;
+        padding: 13px 10px;
+        font-size: 12px;
+    }
+
+    .hero-film {
+        width: min(100%, 410px);
+    }
+}

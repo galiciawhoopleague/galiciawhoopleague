@@ -127,7 +127,7 @@
     ========================================== -->
 
     <link rel="icon" type="image/png" sizes="500x500" href="/images/logo.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261209">
 
 </head>
 
@@ -233,108 +233,91 @@
              PORTADA
         ====================================== -->
 
-        <section class="hero">
-
-
-            <!-- VÍDEO FPV DE FONDO -->
-
-            <video
-                class="hero-video"
-                autoplay
-                muted
-                loop
-                playsinline
-            >
-
-                <source
-                    src="videos/Video_nocturno.mp4"
-                    type="video/mp4"
-                >
-
-            </video>
-
-
-
-            <!-- CAPA OSCURA -->
-
-            <div class="hero-overlay"></div>
-
-
-
+        <section class="hero hero-feature">
             <!-- EFECTOS DE LUZ -->
 
             <div class="hero-glow glow-one"></div>
 
             <div class="hero-glow glow-two"></div>
 
+            <div class="hero-primary">
+                <div class="hero-content">
 
 
-            <!-- CONTENIDO PRINCIPAL -->
+                    <p class="hero-small reveal reveal-1">
 
-            <div class="hero-content">
+                        LIGA GALLEGA DE CARRERAS FPV
 
-
-                <p class="hero-small reveal reveal-1">
-
-                    LIGA GALLEGA DE CARRERAS FPV
-
-                </p>
+                    </p>
 
 
 
-                <h1 class="reveal reveal-2">
+                    <h1 class="reveal reveal-2">
 
-                    GALICIA
+                        GALICIA
 
-                    <br>
+                        <br>
 
-                    <span>
-                        WHOOP
-                    </span>
+                        <span>
+                            WHOOP
+                        </span>
 
-                    LEAGUE
+                        LEAGUE
 
-                </h1>
-
-
-
-                <p class="hero-description reveal reveal-3">
-
-                    Carreras TinyWhoop · Competición · Tecnología · Espectáculo
-
-                </p>
+                    </h1>
 
 
 
-                <!-- BOTONES -->
+                    <p class="hero-description reveal reveal-3">
 
-                <div class="hero-buttons reveal reveal-4">
+                        Carreras TinyWhoop · Competición · Tecnología · Espectáculo
 
-
-                    <a
-                        href="calendario.html"
-                        class="btn btn-primary"
-                    >
-
-                        VER CALENDARIO
-
-                    </a>
+                    </p>
 
 
-                    <a
-                        href="actividades.html"
-                        class="btn btn-secondary"
-                    >
 
-                        DESCUBRE LA LIGA
+                    <!-- BOTONES -->
 
-                    </a>
+                    <div class="hero-buttons reveal reveal-4">
 
 
+                        <a
+                            href="calendario.html"
+                            class="btn btn-primary"
+                        >
+
+                            VER CALENDARIO
+
+                        </a>
+
+
+                        <a
+                            href="actividades.html"
+                            class="btn btn-secondary"
+                        >
+
+                            DESCUBRE LA LIGA
+
+                        </a>
+
+
+                    </div>
                 </div>
 
+                <div class="hero-film">
+                    <video id="video-portada" controls muted loop playsinline preload="metadata"
+                        width="1080" height="1920" poster="videos/portada-fpv.jpg"
+                        aria-label="Vídeo de Galicia Whoop League">
+                        <source src="videos/portada-fpv.mp4" type="video/mp4">
+                        <a href="videos/portada-fpv.mp4">Ver el vídeo de Galicia Whoop League</a>
+                    </video>
+                    <button class="hero-film-sound" type="button" aria-controls="video-portada" hidden>
+                        Activar sonido
+                    </button>
+                </div>
+            </div>
 
-
+            <div class="hero-race-info">
                 <!-- =================================
                      INSCRIPCIÓN 2ª EDICIÓN
                 ================================== -->
@@ -502,11 +485,7 @@
 
 
                 </div>
-
-
             </div>
-
-
 
             <!-- INDICADOR DE SCROLL -->
 
@@ -519,8 +498,6 @@
                 <div class="scroll-line"></div>
 
             </div>
-
-
         </section>
 
 
@@ -1011,6 +988,32 @@
          JAVASCRIPT
     ========================================== -->
 
+    <script>
+        const heroFilm = document.getElementById("video-portada");
+        const heroSound = document.querySelector(".hero-film-sound");
+
+        function updateHeroSound() {
+            heroSound.textContent = heroFilm.muted || heroFilm.volume === 0
+                ? "Activar sonido"
+                : "Silenciar";
+        }
+
+        heroSound.hidden = false;
+        heroFilm.addEventListener("volumechange", updateHeroSound);
+        heroSound.addEventListener("click", () => {
+            const enableSound = heroFilm.muted || heroFilm.volume === 0;
+            heroFilm.muted = !enableSound;
+            if (enableSound) {
+                if (heroFilm.volume === 0) heroFilm.volume = 1;
+                heroFilm.play().catch(() => {});
+            }
+            updateHeroSound();
+        });
+
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
+            heroFilm.play().catch(() => {});
+        }
+    </script>
     <script src="js/script.js?v=20270130"></script>
 
 
