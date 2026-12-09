@@ -101,6 +101,114 @@
 
     <link rel="stylesheet" href="style.css">
 
+    <style>
+        .gallery-reels {
+            padding: 120px clamp(18px, 3vw, 55px) 27px;
+            background: #09151c;
+        }
+
+        .gallery-reels-inner {
+            max-width: 1680px;
+            margin-inline: auto;
+        }
+
+        .gallery-reels h1 {
+            margin-bottom: 19px;
+            font-size: clamp(2.1rem, 4vw, 3.8rem);
+            letter-spacing: -.05em;
+            line-height: 1;
+        }
+
+        .gallery-reels-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.38fr) minmax(0, 1.333fr);
+            gap: 18px;
+        }
+
+        .gallery-reel-screen {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background: #02080c;
+        }
+
+        .gallery-reel-screen--night {
+            aspect-ratio: 602 / 436;
+        }
+
+        .gallery-reel-screen video {
+            display: block;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-reel-screen--night video {
+            /* El DVR está centrado en 602 × 436 píxeles de un cuadro de 1920 × 1080. */
+            transform: scale(2.478);
+        }
+
+        .gallery-reel-caption {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 2px 12px;
+            padding: 11px 0 0;
+            border-bottom: 1px solid #293943;
+        }
+
+        .gallery-reel-caption h2 {
+            padding: 9px 0;
+            font-size: clamp(1.05rem, 2vw, 1.55rem);
+            letter-spacing: -.025em;
+        }
+
+        .gallery-reel-caption p {
+            margin: -4px 0 12px;
+            color: #b7c8d0;
+            font-size: .82rem;
+        }
+
+        .gallery-reel-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 14px;
+        }
+
+        .gallery-reel-caption button {
+            min-height: 44px;
+            border: 0;
+            color: #9cddf9;
+            background: transparent;
+            font: inherit;
+            font-size: .83rem;
+            text-decoration: underline;
+            text-underline-offset: .2em;
+            cursor: pointer;
+        }
+
+        .gallery-reel-caption button:focus-visible {
+            outline: 2px solid #9cddf9;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 950px) {
+            .gallery-reels {
+                padding-top: 26px;
+            }
+        }
+
+        @media (max-width: 670px) {
+            .gallery-reels-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 22px;
+            }
+        }
+    </style>
+
 </head>
 
 
@@ -194,112 +302,45 @@
 
 
     <main class="gallery-page">
-
-
-        <!-- =====================================================
-             HERO
-        ====================================================== -->
-
-        <section class="gallery-hero">
-
-            <div class="gallery-bg-word">
-                MEDIA
-            </div>
-
-            <div class="gallery-hero-content">
-
-                <p class="gallery-eyebrow">
-                    GALICIA WHOOP LEAGUE · MEDIA
-                </p>
-
-                <h1>
-                    MOMENTOS
-                    <span>A TODA VELOCIDAD.</span>
-                </h1>
-
-                <p class="gallery-intro">
-                    Fotografías, vídeos, pilotos, circuitos, público y todos
-                    los momentos que forman parte de la Galicia Whoop League.
-                </p>
-
-
-                <div class="gallery-tags">
-
-                    <span>FPV</span>
-                    <span>DRONE RACING</span>
-                    <span>PILOTOS</span>
-                    <span>PÚBLICO</span>
-                    <span>VÍDEOS</span>
-
+        <section class="gallery-reels" aria-labelledby="gallery-title">
+            <div class="gallery-reels-inner">
+                <h1 id="gallery-title">Galería</h1>
+                <div class="gallery-reels-grid">
+                    <figure class="gallery-reel">
+                        <div class="gallery-reel-screen gallery-reel-screen--night">
+                            <video id="gallery-night" muted loop playsinline preload="metadata"
+                                poster="videos/galeria-noche.jpg" width="1920" height="1080"
+                                aria-label="Sesión nocturna de Galicia Whoop League">
+                                <source src="videos/Video_nocturno.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption class="gallery-reel-caption">
+                            <h2>Sesión nocturna</h2>
+                            <button type="button" class="gallery-reel-play" aria-controls="gallery-night" hidden>Reproducir</button>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-reel">
+                        <div class="gallery-reel-screen">
+                            <video id="gallery-lap" muted loop playsinline preload="metadata"
+                                poster="videos/galeria-vuelta.jpg" width="1440" height="1080"
+                                aria-label="Vuelta rápida en la primera carrera de Galicia Whoop League">
+                                <source src="videos/vuelta-rapida.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption class="gallery-reel-caption">
+                            <div>
+                                <h2>Vuelta rápida</h2>
+                                <p>Carrera 01 · Marín Gaming</p>
+                            </div>
+                            <div class="gallery-reel-controls">
+                                <button type="button" class="gallery-reel-play" aria-controls="gallery-lap" hidden>Reproducir</button>
+                                <button type="button" class="gallery-reel-sound" aria-controls="gallery-lap" hidden>Activar sonido</button>
+                            </div>
+                        </figcaption>
+                    </figure>
                 </div>
-
             </div>
-
         </section>
-
-
-
-        <!-- =====================================================
-             DESTACADO
-        ====================================================== -->
-
-        <section class="gallery-featured">
-
-            <div class="gallery-section-heading">
-
-                <p>
-                    FEATURED
-                </p>
-
-                <h2>
-                    VIVE LA
-                    <span>EXPERIENCIA.</span>
-                </h2>
-
-            </div>
-
-
-            <div class="featured-media">
-
-                <video
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                >
-
-                    <source
-                        src="videos/Video_nocturno.mp4"
-                        type="video/mp4"
-                    >
-
-                </video>
-
-
-                <div class="featured-overlay"></div>
-
-
-                <div class="featured-content">
-
-                    <span>
-                        FPV · NIGHT SESSION
-                    </span>
-
-                    <h3>
-                        GALICIA WHOOP LEAGUE
-                    </h3>
-
-                    <p>
-                        Circuitos LED, velocidad y competición.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
 
         <!-- =====================================================
              GALERÍA PRINCIPAL
@@ -384,127 +425,6 @@
                 id="galleryMasonry"
             ></div>
 
-
-        </section>
-
-
-
-        <!-- =====================================================
-             FPV FILMS
-        ====================================================== -->
-
-        <section class="fpv-films">
-
-            <div class="gallery-section-heading">
-
-                <p>
-                    FPV FILMS
-                </p>
-
-                <h2>
-                    DESDE DENTRO
-                    <span>DEL CIRCUITO.</span>
-                </h2>
-
-                <p class="gallery-section-description">
-                    Vuela con nuestros pilotos y descubre las carreras
-                    desde la perspectiva FPV.
-                </p>
-
-            </div>
-
-
-            <div class="films-grid">
-
-
-                <!-- VÍDEO 01 -->
-
-                <div class="film-card">
-
-                    <div class="film-video">
-
-                        <video
-                            muted
-                            loop
-                            playsinline
-                            preload="metadata"
-                        >
-
-                            <source
-                                src="videos/Video_nocturno.mp4"
-                                type="video/mp4"
-                            >
-
-                        </video>
-
-
-                        <div class="film-play">
-                            ▶
-                        </div>
-
-                    </div>
-
-
-                    <div class="film-info">
-
-                        <span>
-                            FPV · NIGHT
-                        </span>
-
-                        <h3>
-                            NIGHT SESSION
-                        </h3>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- VÍDEO 02 -->
-
-                <div class="film-card">
-
-                    <div class="film-video">
-
-                        <video
-                            muted
-                            loop
-                            playsinline
-                            preload="metadata"
-                        >
-
-                            <source
-                                src="videos/video-fpv-2.mp4"
-                                type="video/mp4"
-                            >
-
-                        </video>
-
-
-                        <div class="film-play">
-                            ▶
-                        </div>
-
-                    </div>
-
-
-                    <div class="film-info">
-
-                        <span>
-                            ONBOARD
-                        </span>
-
-                        <h3>
-                            RACE LAP
-                        </h3>
-
-                    </div>
-
-                </div>
-
-
-            </div>
 
         </section>
 
@@ -820,7 +740,7 @@
          JAVASCRIPT GALERÍA
     ====================================================== -->
 
-    <script src="js/galeria.js"></script>
+    <script src="js/galeria.js?v=vueltas"></script>
 
 
     <!-- =====================================================

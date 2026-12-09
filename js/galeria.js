@@ -257,37 +257,68 @@ document.addEventListener(
 
 
 
-// -----------------------------------------------------
-// VÍDEOS - REPRODUCIR AL PASAR EL RATÓN
-// -----------------------------------------------------
+function startGalleryReels() {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const players = new Map();
 
-const filmCards =
-    document.querySelectorAll(".film-card");
+    function playClip(video) {
+        video.play().catch(() => {});
+    }
 
+    const observer = "IntersectionObserver" in window
+        ? new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                const state = players.get(entry.target);
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+                    if (!reducedMotion.matches && !state.userPaused) playClip(state.video);
+                } else {
+                    state.video.pause();
+                }
+            }
+        }, { threshold: 0.25 })
+        : null;
 
-filmCards.forEach((card) => {
+    for (const reel of document.querySelectorAll(".gallery-reel")) {
+        const video = reel.querySelector("video");
+        const screen = reel.querySelector(".gallery-reel-screen");
+        const playButton = reel.querySelector(".gallery-reel-play");
+        const soundButton = reel.querySelector(".gallery-reel-sound");
+        const state = { video, userPaused: false };
+        players.set(screen, state);
 
-    const video =
-        card.querySelector("video");
-
-
-    card.addEventListener(
-        "mouseenter",
-        () => {
-
-            video.play();
-
+        function syncPlayButton() {
+            playButton.textContent = video.paused ? "Reproducir" : "Pausar";
+            playButton.setAttribute("aria-label", playButton.textContent + " " + reel.querySelector("h2").textContent);
         }
-    );
 
+        playButton.addEventListener("click", () => {
+            state.userPaused = !video.paused;
+            if (state.userPaused) {
+                video.pause();
+            } else {
+                playClip(video);
+            }
+        });
 
-    card.addEventListener(
-        "mouseleave",
-        () => {
+        video.addEventListener("play", syncPlayButton);
+        video.addEventListener("pause", syncPlayButton);
+        syncPlayButton();
+        playButton.hidden = false;
 
-            video.pause();
-
+        if (soundButton) {
+            soundButton.addEventListener("click", () => {
+                video.muted = !video.muted;
+                soundButton.textContent = video.muted ? "Activar sonido" : "Silenciar";
+            });
+            soundButton.hidden = false;
         }
-    );
 
-});
+        if (observer) {
+            observer.observe(screen);
+        } else if (!reducedMotion.matches) {
+            playClip(video);
+        }
+    }
+}
+
+startGalleryReels();
