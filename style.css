@@ -11680,14 +11680,19 @@ html {
     flex-wrap: wrap;
 }
 
+.hero-film,
+.report-film,
+.report-media video {
+    overflow: hidden;
+    border-radius: 20px;
+}
+
 .hero-film {
     position: relative;
     justify-self: center;
     width: clamp(300px, calc((100svh - 155px) * .5625), 420px);
     max-width: 100%;
-    overflow: hidden;
     border: 1px solid rgba(86, 199, 255, .45);
-    border-radius: 20px;
     background: #02080c;
     box-shadow: 0 24px 70px rgba(0, 0, 0, .55), 0 0 48px rgba(45, 174, 233, .14);
 }
@@ -11929,6 +11934,10 @@ html {
 .report-film {
     width: min(100%, 305px);
     justify-self: end;
+}
+
+.report-film video {
+    border-radius: inherit;
 }
 
 .report-film video,
