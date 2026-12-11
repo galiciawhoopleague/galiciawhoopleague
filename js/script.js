@@ -336,44 +336,22 @@ const mainNav =
 
 
 if (mainNav) {
-    const eventsMenu = document.createElement("details");
-    eventsMenu.className = "nav-events";
-    eventsMenu.innerHTML = `
-        <summary>Eventos</summary>
-        <div class="nav-events-panel">
-            <a href="eventos.html">Eventos FPV</a>
-            <a href="eventos.html#reportajes">Reportajes</a>
-            <a href="eventos.html#organiza">Organizar un evento</a>
-        </div>
-    `;
+    const eventsLink = document.createElement("a");
+    eventsLink.href = "eventos.html";
+    eventsLink.textContent = "Eventos";
+    eventsLink.className = "nav-events-link";
+
+    if (location.pathname.endsWith("/eventos.html")) {
+        eventsLink.classList.add("active");
+        eventsLink.setAttribute("aria-current", "page");
+    }
 
     const calendarLink = mainNav.querySelector('a[href="calendario.html"]');
     if (calendarLink) {
-        calendarLink.after(eventsMenu);
+        calendarLink.after(eventsLink);
     } else {
-        mainNav.append(eventsMenu);
+        mainNav.append(eventsLink);
     }
-
-    if (location.pathname.endsWith("/eventos.html")) {
-        eventsMenu.classList.add("nav-events-current");
-        eventsMenu.querySelector("a").setAttribute("aria-current", "page");
-    }
-
-    eventsMenu.addEventListener("click", event => {
-        if (event.target.closest("a")) eventsMenu.open = false;
-    });
-
-    document.addEventListener("click", event => {
-        if (eventsMenu.open && !eventsMenu.contains(event.target)) eventsMenu.open = false;
-    });
-
-    eventsMenu.addEventListener("keydown", event => {
-        if (event.key === "Escape" && eventsMenu.open) {
-            event.preventDefault();
-            eventsMenu.open = false;
-            eventsMenu.querySelector("summary").focus();
-        }
-    });
 }
 
 if (menuToggle && mainNav) {

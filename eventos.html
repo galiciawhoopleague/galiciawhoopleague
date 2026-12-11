@@ -13,7 +13,7 @@
     <meta property="og:url" content="https://galiciawhoopleague.com/eventos.html">
     <meta property="og:image" content="https://galiciawhoopleague.com/videos/portada-fpv.jpg">
     <meta property="og:locale" content="es_ES">
-    <link rel="stylesheet" href="style.css?v=eventos">
+    <link rel="stylesheet" href="style.css?v=eventos-directo">
 </head>
 <body>
     <header class="navbar">
@@ -135,6 +135,21 @@
 
             <section class="event-hub-reports" id="reportajes" aria-labelledby="event-hub-reports-title">
                 <h2 id="event-hub-reports-title">Reportajes de eventos</h2>
+                <article class="event-report" id="expotaku" aria-labelledby="titulo-expotaku">
+                    <div class="report-info">
+                        <p class="report-date"><time datetime="2026-11-21">21</time>–<time datetime="2026-11-22">22 de noviembre de 2026</time> · Expocoruña, A Coruña</p>
+                        <h3 id="titulo-expotaku">Expotaku</h3>
+                        <p>Drone Soccer · FPV Racing</p>
+                    </div>
+                    <div class="report-media">
+                        <p class="report-pending">Reportaje pendiente de publicación.</p>
+                        <!-- <video controls playsinline preload="metadata" aria-label="Vídeo de Expotaku"><source src="videos/eventos/expotaku.mp4" type="video/mp4"></video> -->
+                        <div class="report-photos" aria-label="Fotos del evento">
+                            <!-- <a href="images/eventos/expotaku/01.jpg"><img src="images/eventos/expotaku/01.jpg" alt="Describe la foto" loading="lazy"></a> -->
+                        </div>
+                    </div>
+                </article>
+
                 <article class="event-report event-report-featured" id="xuventude-na-onda" aria-labelledby="titulo-xuventude-na-onda">
                     <div class="report-info">
                         <p class="report-date"><time datetime="2026-11-12">12 de noviembre de 2026</time> · Cidade da Cultura, Santiago</p>
@@ -153,33 +168,21 @@
                     </div>
                 </article>
 
-                <article class="event-report" id="expotaku" aria-labelledby="titulo-expotaku">
-                    <div class="report-info">
-                        <p class="report-date"><time datetime="2026-11-21">21</time>–<time datetime="2026-11-22">22 de noviembre de 2026</time> · Expocoruña, A Coruña</p>
-                        <h3 id="titulo-expotaku">Expotaku</h3>
-                        <p>Drone Soccer · FPV Racing</p>
-                    </div>
-                    <div class="report-media">
-                        <p class="report-pending">Reportaje pendiente de publicación.</p>
-                        <!-- <video controls playsinline preload="metadata" aria-label="Vídeo de Expotaku"><source src="videos/eventos/expotaku.mp4" type="video/mp4"></video> -->
-                        <div class="report-photos" aria-label="Fotos del evento">
-                            <!-- <a href="images/eventos/expotaku/01.jpg"><img src="images/eventos/expotaku/01.jpg" alt="Describe la foto" loading="lazy"></a> -->
-                        </div>
-                    </div>
-                </article>
-
-                <article class="event-report" id="punto-de-gardado" aria-labelledby="titulo-punto-de-gardado">
+                <article class="event-report event-report-featured" id="punto-de-gardado" aria-labelledby="titulo-punto-de-gardado">
                     <div class="report-info">
                         <p class="report-date"><time datetime="2026-10-17">17 de octubre de 2026</time> · Cidade da Cultura, Santiago</p>
                         <h3 id="titulo-punto-de-gardado">Punto de Gardado</h3>
                         <p>FPV · Drone Soccer · Gaming · Actividades abiertas al público</p>
                     </div>
-                    <div class="report-media">
-                        <p class="report-pending">Reportaje pendiente de publicación.</p>
-                        <!-- <video controls playsinline preload="metadata" aria-label="Vídeo de Punto de Gardado"><source src="videos/eventos/punto-de-gardado.mp4" type="video/mp4"></video> -->
-                        <div class="report-photos" aria-label="Fotos del evento">
-                            <!-- <a href="images/eventos/punto-de-gardado/01.jpg"><img src="images/eventos/punto-de-gardado/01.jpg" alt="Describe la foto" loading="lazy"></a> -->
-                        </div>
+                    <figure class="report-film">
+                        <video controls playsinline preload="metadata" width="1080" height="1920"
+                            poster="videos/punto-de-gardado.jpg" aria-label="Vídeo de Punto de Gardado">
+                            <source src="videos/punto-de-gardado.mp4" type="video/mp4">
+                            <a href="videos/punto-de-gardado.mp4">Ver el vídeo de Punto de Gardado</a>
+                        </video>
+                    </figure>
+                    <div class="report-photos" aria-label="Fotos del evento">
+                        <!-- <a href="images/eventos/punto-de-gardado/01.jpg"><img src="images/eventos/punto-de-gardado/01.jpg" alt="Describe la foto" loading="lazy"></a> -->
                     </div>
                 </article>
 
@@ -230,6 +233,6 @@
         </div>
     </main>
 
-    <script src="js/script.js?v=eventos"></script>
+    <script src="js/script.js?v=eventos-directo"></script>
 </body>
 </html>
