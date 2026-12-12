@@ -11931,6 +11931,17 @@ html {
     font-size: .83rem;
 }
 
+.report-highlight-photo {
+    display: block;
+    margin-top: 20px;
+}
+
+.report-highlight-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 .report-film {
     width: min(100%, 305px);
     justify-self: end;
