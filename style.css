@@ -12013,3 +12013,118 @@ html {
         justify-self: start;
     }
 }
+
+/* Patrocinadores en la portada */
+
+.home-sponsors {
+    --sponsor-slot: clamp(148px, 16vw, 190px);
+    padding-block: 24px;
+    background: #101d24;
+    border-block: 1px solid #25353d;
+    scroll-margin-top: 105px;
+}
+
+.home-sponsors__inner {
+    width: min(1240px, calc(100% - 32px));
+    margin-inline: auto;
+}
+
+.home-sponsors__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.home-sponsors__header h2 {
+    color: #f3f6f7;
+    font-size: 1.125rem;
+}
+
+.home-sponsors__toggle {
+    min-height: 36px;
+    padding-inline: 8px;
+    border: 0;
+    background: transparent;
+    color: #c3d1d8;
+    font: inherit;
+    font-size: .875rem;
+    cursor: pointer;
+}
+
+.home-sponsors__toggle:hover,
+.home-sponsors__toggle:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.home-sponsors__logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+}
+
+.home-sponsors__logos li {
+    display: grid;
+    place-items: center;
+    width: min(50%, var(--sponsor-slot));
+    min-height: 72px;
+    padding: 8px 14px;
+}
+
+.home-sponsors__logos img {
+    display: block;
+    width: 100%;
+    max-width: 154px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.home-sponsors__logos .home-sponsors__on-light {
+    height: 43px;
+    padding: 7px 10px;
+    border-radius: 4px;
+    background: #eaf0f2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .home-sponsors__viewport:has(.is-moving) {
+        overflow: hidden;
+        mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+    }
+
+    .home-sponsors__track.is-moving {
+        display: flex;
+        width: max-content;
+        animation: home-sponsors-scroll 56s linear infinite;
+    }
+
+    .home-sponsors__track.is-paused {
+        animation-play-state: paused;
+    }
+
+    .home-sponsors__track.is-moving .home-sponsors__logos {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: var(--sponsor-slot);
+    }
+
+    .home-sponsors__track.is-moving li {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-sponsors__toggle,
+    .home-sponsors__logos[aria-hidden="true"] {
+        display: none;
+    }
+}
+
+@keyframes home-sponsors-scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}

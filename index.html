@@ -127,7 +127,7 @@
     ========================================== -->
 
     <link rel="icon" type="image/png" sizes="500x500" href="/images/logo.png">
-    <link rel="stylesheet" href="style.css?v=eventos-directo">
+    <link rel="stylesheet" href="style.css?v=logo-patrocinadores">
 
 </head>
 
@@ -201,10 +201,6 @@
 
             <a href="ediciones.html">
                 Ediciones
-            </a>
-
-            <a href="patrocinadores.html">
-                Patrocinadores
             </a>
 
             <a href="normativa.html">
@@ -500,6 +496,30 @@
 
             </div>
         </section>
+
+        <section class="home-sponsors" id="patrocinadores" aria-labelledby="home-sponsors-title">
+            <div class="home-sponsors__inner">
+                <div class="home-sponsors__header">
+                    <h2 id="home-sponsors-title">Patrocinadores</h2>
+                    <button class="home-sponsors__toggle" type="button" aria-controls="home-sponsors-track" aria-label="Pausar el desplazamiento de los patrocinadores" hidden>Pausar</button>
+                </div>
+                <div class="home-sponsors__viewport">
+                    <div class="home-sponsors__track" id="home-sponsors-track">
+                        <ul class="home-sponsors__logos" role="list">
+                        <li><img class="home-sponsors__on-light" src="images/patrocinadores/vifly.webp" alt="VIFLY" width="420" height="89"></li>
+                        <li><img src="images/patrocinadores/t-hobby.webp" alt="T-Hobby" width="420" height="182"></li>
+                        <li><img src="images/patrocinadores/gemfan.webp" alt="Gemfan" width="420" height="101"></li>
+                        <li><img src="images/patrocinadores/jumper.webp" alt="Jumper" width="420" height="162"></li>
+                        <li><img class="home-sponsors__on-light" src="images/patrocinadores/newbeedrone.webp" alt="NewBeeDrone" width="420" height="67"></li>
+                        <li><img src="images/patrocinadores/betafpv.webp" alt="BETAFPV" width="420" height="91"></li>
+                        <li><img src="images/patrocinadores/flycolor.webp" alt="Flycolor" width="420" height="63"></li>
+                        <li><img src="images/patrocinadores/rushfpv.webp" alt="RushFPV" width="420" height="74"></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
 
 
 
@@ -1014,6 +1034,22 @@
         if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
             heroFilm.play().catch(() => {});
         }
+    </script>
+    <script>
+        const sponsorTrack = document.getElementById("home-sponsors-track");
+        const sponsorToggle = document.querySelector(".home-sponsors__toggle");
+        const sponsorCopy = sponsorTrack.firstElementChild.cloneNode(true);
+        sponsorCopy.setAttribute("aria-hidden", "true");
+        sponsorTrack.append(sponsorCopy);
+        sponsorTrack.classList.add("is-moving");
+        sponsorToggle.hidden = false;
+
+        sponsorToggle.addEventListener("click", () => {
+            const paused = sponsorTrack.classList.toggle("is-paused");
+            const action = paused ? "Reanudar" : "Pausar";
+            sponsorToggle.textContent = action;
+            sponsorToggle.setAttribute("aria-label", `${action} el desplazamiento de los patrocinadores`);
+        });
     </script>
     <script src="js/script.js?v=eventos-directo"></script>
 
