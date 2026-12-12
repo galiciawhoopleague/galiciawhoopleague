@@ -128,7 +128,7 @@
 
     <link rel="icon" type="image/png" sizes="500x500" href="/images/logo.png">
     <link rel="preload" as="image" href="videos/pista-nocturna-inicio.jpg" fetchpriority="high">
-    <link rel="stylesheet" href="style.css?v=video-pista-inicio">
+    <link rel="stylesheet" href="style.css?v=portada-sin-pausa">
 
 </head>
 
@@ -232,9 +232,6 @@
                 muted loop playsinline preload="none" poster="videos/pista-nocturna-inicio.jpg" aria-hidden="true">
                 <source src="videos/pista-nocturna-inicio.mp4" type="video/mp4">
             </video>
-            <button class="home-intro__toggle" type="button" aria-controls="video-pista-inicio" hidden>
-                Reproducir
-            </button>
         </section>
 
 
@@ -513,10 +510,7 @@
 
         <section class="home-sponsors" id="patrocinadores" aria-labelledby="home-sponsors-title">
             <div class="home-sponsors__inner">
-                <div class="home-sponsors__header">
-                    <h2 id="home-sponsors-title">Patrocinadores</h2>
-                    <button class="home-sponsors__toggle" type="button" aria-controls="home-sponsors-track" aria-label="Pausar el desplazamiento de los patrocinadores" hidden>Pausar</button>
-                </div>
+                <h2 id="home-sponsors-title">Patrocinadores</h2>
                 <div class="home-sponsors__viewport">
                     <div class="home-sponsors__track" id="home-sponsors-track">
                         <ul class="home-sponsors__logos" role="list">
@@ -1025,33 +1019,18 @@
 
     <script>
         const introVideo = document.getElementById("video-pista-inicio");
-        const introToggle = document.querySelector(".home-intro__toggle");
         const introMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-        function updateIntroToggle() {
-            const action = introVideo.paused ? "Reproducir" : "Pausar";
-            introToggle.textContent = action;
-            introToggle.setAttribute("aria-label", `${action} el vídeo de la pista`);
-        }
-
-        introVideo.addEventListener("play", updateIntroToggle);
-        introVideo.addEventListener("pause", updateIntroToggle);
-        introToggle.addEventListener("click", () => {
-            if (introVideo.paused) {
-                introVideo.play().catch(updateIntroToggle);
-            } else {
+        function updateIntroPlayback() {
+            if (introMotion.matches || navigator.connection?.saveData) {
                 introVideo.pause();
+            } else {
+                introVideo.play().catch(() => {});
             }
-        });
-        introMotion.addEventListener("change", (event) => {
-            if (event.matches) introVideo.pause();
-        });
-
-        updateIntroToggle();
-        introToggle.hidden = false;
-        if (!introMotion.matches && !navigator.connection?.saveData) {
-            introVideo.play().catch(updateIntroToggle);
         }
+
+        introMotion.addEventListener("change", updateIntroPlayback);
+        updateIntroPlayback();
     </script>
     <script>
         const heroFilm = document.getElementById("video-portada");
@@ -1081,19 +1060,10 @@
     </script>
     <script>
         const sponsorTrack = document.getElementById("home-sponsors-track");
-        const sponsorToggle = document.querySelector(".home-sponsors__toggle");
         const sponsorCopy = sponsorTrack.firstElementChild.cloneNode(true);
         sponsorCopy.setAttribute("aria-hidden", "true");
         sponsorTrack.append(sponsorCopy);
         sponsorTrack.classList.add("is-moving");
-        sponsorToggle.hidden = false;
-
-        sponsorToggle.addEventListener("click", () => {
-            const paused = sponsorTrack.classList.toggle("is-paused");
-            const action = paused ? "Reanudar" : "Pausar";
-            sponsorToggle.textContent = action;
-            sponsorToggle.setAttribute("aria-label", `${action} el desplazamiento de los patrocinadores`);
-        });
     </script>
     <script src="js/script.js?v=orden-menu"></script>
 
