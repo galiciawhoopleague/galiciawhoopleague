@@ -345,7 +345,8 @@
         const photos = Array.from(carousel.querySelectorAll(".race-carousel-images img"));
         if (photos.length === 0) return;
 
-        carousel.querySelector(".edition-photo-placeholder").hidden = true;
+        const placeholder = carousel.querySelector(".edition-photo-placeholder");
+        if (placeholder) placeholder.hidden = true;
         const previous = carousel.querySelector(".race-carousel-prev");
         const next = carousel.querySelector(".race-carousel-next");
         const counter = carousel.querySelector(".race-carousel-counter");
