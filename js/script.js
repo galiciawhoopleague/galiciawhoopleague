@@ -335,7 +335,7 @@ const mainNav =
     );
 
 
-if (mainNav) {
+if (mainNav && !mainNav.querySelector('a[href="eventos.html"]')) {
     const eventsLink = document.createElement("a");
     eventsLink.href = "eventos.html";
     eventsLink.textContent = "Eventos";
