@@ -339,6 +339,18 @@
       overflow: hidden;
     }
 
+    #trabajo-dji {
+      scroll-margin-top: 110px;
+    }
+
+    .film-work-media video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0b141d;
+    }
+
     .film-work-media iframe {
       display: block;
       width: 100%;
@@ -822,23 +834,21 @@
 
           <!-- TRABAJO 2: DJI -->
 
-          <article class="film-work">
+          <article class="film-work" id="trabajo-dji" aria-labelledby="trabajo-dji-titulo">
 
             <div class="film-work-media">
 
-              <div class="film-work-placeholder">
-                <span>🛸</span>
-                <small>
-                  Grabación aérea DJI<br>
-                  Próximamente
-                </small>
-              </div>
+              <video controls playsinline preload="metadata" width="1080" height="608"
+                poster="videos/grabacion-aerea-dji.webp" aria-label="Muestra de grabación aérea con DJI">
+                <source src="videos/grabacion-aerea-dji.mp4" type="video/mp4">
+                <a href="videos/grabacion-aerea-dji.mp4">Ver el vídeo de grabación con DJI</a>
+              </video>
 
             </div>
 
             <div class="film-work-content">
 
-              <h3>Grabación con DJI</h3>
+              <h3 id="trabajo-dji-titulo">Grabación con DJI</h3>
 
               <p>
                 Tomas aéreas y perspectivas

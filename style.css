@@ -12170,3 +12170,73 @@ html {
         opacity: 1;
     }
 }
+
+/* Muestra de grabación de eventos en la portada */
+
+.home-filming {
+    padding: clamp(32px, 5vw, 70px) clamp(20px, 5vw, 80px);
+    background: #0b1821;
+    scroll-margin-top: 100px;
+}
+
+.home-filming__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 70px);
+    align-items: center;
+    width: min(100%, 1240px);
+    margin-inline: auto;
+    color: #fff;
+    text-decoration: none;
+}
+
+.home-filming__link:focus-visible {
+    outline: 2px solid #6bd2ff;
+    outline-offset: 6px;
+}
+
+.home-filming video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1080 / 608;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #061018;
+}
+
+.home-filming h2 {
+    margin-bottom: 12px;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    line-height: 1.05;
+    letter-spacing: -.035em;
+}
+
+.home-filming p {
+    max-width: 39ch;
+    color: #cedce2;
+    line-height: 1.55;
+}
+
+.home-filming__cta {
+    display: inline-block;
+    margin-top: 18px;
+    color: #75d1fa;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .24em;
+}
+
+.home-filming__link:hover .home-filming__cta {
+    color: #fff;
+}
+
+@media (max-width: 700px) {
+    .home-filming {
+        scroll-margin-top: 18px;
+    }
+
+    .home-filming__link {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

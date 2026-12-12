@@ -128,7 +128,7 @@
 
     <link rel="icon" type="image/png" sizes="500x500" href="/images/logo.png">
     <link rel="preload" as="image" href="videos/pista-nocturna-inicio.jpg" fetchpriority="high">
-    <link rel="stylesheet" href="style.css?v=portada-sin-pausa">
+    <link rel="stylesheet" href="style.css?v=grabacion-dji">
 
 </head>
 
@@ -506,6 +506,20 @@
                 <div class="scroll-line"></div>
 
             </div>
+        </section>
+
+        <section class="home-filming" id="grabacion-de-eventos" aria-labelledby="home-filming-title">
+            <a class="home-filming__link" href="grabaciones.html#trabajo-dji" aria-labelledby="home-filming-title">
+                <video id="video-dji-portada" muted loop playsinline preload="none"
+                    width="1080" height="608" poster="videos/grabacion-aerea-dji.webp" aria-hidden="true">
+                    <source src="videos/grabacion-aerea-dji.mp4" type="video/mp4">
+                </video>
+                <div>
+                    <h2 id="home-filming-title">Grabación de eventos</h2>
+                    <p>Tomas aéreas con DJI, vuelos FPV y grabación a pie de pista para tu evento.</p>
+                    <span class="home-filming__cta">Ver grabaciones <span aria-hidden="true">→</span></span>
+                </div>
+            </a>
         </section>
 
         <section class="home-sponsors" id="patrocinadores" aria-labelledby="home-sponsors-title">
@@ -1064,6 +1078,28 @@
         sponsorCopy.setAttribute("aria-hidden", "true");
         sponsorTrack.append(sponsorCopy);
         sponsorTrack.classList.add("is-moving");
+    </script>
+    <script>
+        const filmingPreview = document.getElementById("video-dji-portada");
+        const filmingMotion = matchMedia("(prefers-reduced-motion: reduce)");
+        let filmingPreviewVisible = false;
+
+        function updateFilmingPreview() {
+            if (filmingPreviewVisible && !filmingMotion.matches && !navigator.connection?.saveData) {
+                filmingPreview.play().catch(() => {});
+            } else {
+                filmingPreview.pause();
+            }
+        }
+
+        if ("IntersectionObserver" in window) {
+            const filmingObserver = new IntersectionObserver(([entry]) => {
+                filmingPreviewVisible = entry.intersectionRatio >= 0.35;
+                updateFilmingPreview();
+            }, { threshold: 0.35 });
+            filmingObserver.observe(filmingPreview);
+            filmingMotion.addEventListener("change", updateFilmingPreview);
+        }
     </script>
     <script src="js/script.js?v=orden-menu"></script>
 
