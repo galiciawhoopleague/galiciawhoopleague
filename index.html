@@ -127,7 +127,8 @@
     ========================================== -->
 
     <link rel="icon" type="image/png" sizes="500x500" href="/images/logo.png">
-    <link rel="stylesheet" href="style.css?v=logo-patrocinadores">
+    <link rel="preload" as="image" href="videos/pista-nocturna-inicio.jpg" fetchpriority="high">
+    <link rel="stylesheet" href="style.css?v=video-pista-inicio">
 
 </head>
 
@@ -225,6 +226,17 @@
     ========================================== -->
 
     <main>
+
+        <section class="home-intro" aria-label="Pista FPV nocturna">
+            <video class="home-intro__video" id="video-pista-inicio" width="1920" height="1080"
+                muted loop playsinline preload="none" poster="videos/pista-nocturna-inicio.jpg" aria-hidden="true">
+                <source src="videos/pista-nocturna-inicio.mp4" type="video/mp4">
+            </video>
+            <button class="home-intro__toggle" type="button" aria-controls="video-pista-inicio" hidden>
+                Reproducir
+            </button>
+        </section>
+
 
 
         <!-- =====================================
@@ -1011,6 +1023,36 @@
          JAVASCRIPT
     ========================================== -->
 
+    <script>
+        const introVideo = document.getElementById("video-pista-inicio");
+        const introToggle = document.querySelector(".home-intro__toggle");
+        const introMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+        function updateIntroToggle() {
+            const action = introVideo.paused ? "Reproducir" : "Pausar";
+            introToggle.textContent = action;
+            introToggle.setAttribute("aria-label", `${action} el vídeo de la pista`);
+        }
+
+        introVideo.addEventListener("play", updateIntroToggle);
+        introVideo.addEventListener("pause", updateIntroToggle);
+        introToggle.addEventListener("click", () => {
+            if (introVideo.paused) {
+                introVideo.play().catch(updateIntroToggle);
+            } else {
+                introVideo.pause();
+            }
+        });
+        introMotion.addEventListener("change", (event) => {
+            if (event.matches) introVideo.pause();
+        });
+
+        updateIntroToggle();
+        introToggle.hidden = false;
+        if (!introMotion.matches && !navigator.connection?.saveData) {
+            introVideo.play().catch(updateIntroToggle);
+        }
+    </script>
     <script>
         const heroFilm = document.getElementById("video-portada");
         const heroSound = document.querySelector(".hero-film-sound");
