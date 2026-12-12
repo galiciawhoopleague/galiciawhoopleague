@@ -11898,6 +11898,19 @@ html {
     margin-bottom: 15px;
 }
 
+.event-hub-formats img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-bottom: 12px;
+}
+
+.event-hub-formats .event-format-photo-simulators {
+    object-position: center 68%;
+}
+
 .event-hub-formats h3 {
     margin-bottom: 5px;
     font-size: 1.05rem;
